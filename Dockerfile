@@ -19,5 +19,5 @@ RUN npm install --omit=dev
 COPY server ./server
 COPY --from=build /app/client/dist ./client/dist
 
-EXPOSE 5173
+EXPOSE 6799
 CMD ["node", "server/index.js"]
