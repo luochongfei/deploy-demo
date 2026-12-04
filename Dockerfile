@@ -1,4 +1,4 @@
-FROM node:20-alpine AS build
+FROM node:latest AS build
 
 WORKDIR /app
 
@@ -8,7 +8,7 @@ RUN npm install
 COPY . .
 RUN npm run build
 
-FROM node:20-alpine
+FROM node:latest
 
 WORKDIR /app
 ENV NODE_ENV=production
@@ -19,5 +19,5 @@ RUN npm install --omit=dev
 COPY server ./server
 COPY --from=build /app/client/dist ./client/dist
 
-EXPOSE 6799
+EXPOSE 3000
 CMD ["node", "server/index.js"]
